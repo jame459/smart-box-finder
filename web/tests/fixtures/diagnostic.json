@@ -1,0 +1,1 @@
+{"kind":"diagnostic","diagnostic":"startup","firmware":"0.7.2","boot_id":"boot-0001","boot_count":1,"reset_reason":1,"reset_name":"POWERON","startup_stage":"mqtt_connected","previous_stage":"none","nvs_result":"ok"}

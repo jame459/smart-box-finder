@@ -1,0 +1,1 @@
+{"kind":"slot","slot":1,"occupied":false,"distance_cm":35.0,"state":"AWAIT_PICKUP_CONFIRMATION","simulation":false,"firmware":"0.7.1-find-lifecycle","dropped_events":0,"sensor_valid":true,"inventory":"pickup_pending","pickup_pending":true,"available":false,"box_id":"BOX-01","operation_id":"out-01"}

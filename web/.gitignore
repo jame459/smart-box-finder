@@ -1,0 +1,33 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+
+# ຄ່າລັບ ແລະ ຂໍ້ມູນໃນເຄື່ອງ (ຫ້າມ commit) — .env.example ຖືກ commit ໄດ້
+.env*.local
+.env
+/data/
+/certificates/
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo

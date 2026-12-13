@@ -1,0 +1,10 @@
+{
+	"autodeskProduct": "Fusion360",
+	"type": "script",
+	"author": "Smart Box Finder team",
+	"description": {
+		"": "ສ້າງກ່ອງຄວບຄຸມ + ຝາປິດ ສຳລັບ Smart Box Finder"
+	},
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}

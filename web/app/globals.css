@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+/* ===== Token ທີມມືດ (ຄ່າເລີ່ມຕົ້ນ) — ຫົວຂໍ້ 2.2 ແລະ 2.3 ຂອງແຜນ ===== */
+@theme static {
+  --color-bg: #0f172a;
+  --color-fg: #f8fafc;
+  --color-card: #1b2336;
+  --color-muted: #272f42;
+  --color-muted-fg: #94a3b8;
+  --color-border: #6b7a8f;
+  --color-primary: #22c55e;
+  --color-on-primary: #0f172a;
+  --color-secondary: #334155;
+  --color-on-secondary: #f8fafc;
+  --color-accent: #22c55e;
+  --color-on-accent: #0f172a;
+  --color-destructive: #ef4444;
+  --color-on-destructive: #000000;
+  --color-info: #3b82f6;
+  --color-ring: #ffffff;
+
+  /* ສີສະຖານະ: ພື້ນ / ຂອບ / ຕົວອັກສອນ */
+  --color-st-neutral-bg: #272f42;
+  --color-st-neutral-border: #94a3b8;
+  --color-st-neutral-fg: #e2e8f0;
+  --color-st-warn-bg: #451a03;
+  --color-st-warn-border: #f59e0b;
+  --color-st-warn-fg: #fcd34d;
+  --color-st-danger-bg: #450a0a;
+  --color-st-danger-border: #ef4444;
+  --color-st-danger-fg: #fca5a5;
+  --color-st-info-bg: #172554;
+  --color-st-info-border: #3b82f6;
+  --color-st-info-fg: #93c5fd;
+  --color-st-ok-bg: #052e16;
+  --color-st-ok-border: #22c55e;
+  --color-st-ok-fg: #86efac;
+  --color-st-empty-bg: #1b2336;
+  --color-st-empty-border: #606e82;
+  --color-st-empty-fg: #cbd5e1;
+  --color-st-notinst-bg: #1b2336;
+  --color-st-notinst-border: #606e82;
+  --color-st-notinst-fg: #94a3b8;
+
+  --font-sans: var(--font-noto-lao), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-card: 16px;
+  --radius-button: 14px;
+}
+
+/* ===== ທີມສະຫວ່າງ — ຊື່ token ດຽວກັນ ປ່ຽນຄ່າ ===== */
+[data-theme="light"] {
+  --color-bg: #f8fafc;
+  --color-fg: #0f172a;
+  --color-card: #ffffff;
+  --color-muted: #f2f3f4;
+  --color-muted-fg: #475569;
+  --color-border: #7d8a9c;
+  --color-primary: #334155;
+  --color-on-primary: #ffffff;
+  --color-secondary: #475569;
+  --color-on-secondary: #ffffff;
+  --color-accent: #059669;
+  --color-on-accent: #000000;
+  --color-destructive: #dc2626;
+  --color-on-destructive: #ffffff;
+  --color-info: #2563eb;
+  --color-ring: #334155;
+
+  --color-st-neutral-bg: #f2f3f4;
+  --color-st-neutral-border: #64748b;
+  --color-st-neutral-fg: #334155;
+  --color-st-warn-bg: #fffbeb;
+  --color-st-warn-border: #d97706;
+  --color-st-warn-fg: #92400e;
+  --color-st-danger-bg: #fef2f2;
+  --color-st-danger-border: #dc2626;
+  --color-st-danger-fg: #991b1b;
+  --color-st-info-bg: #eff6ff;
+  --color-st-info-border: #2563eb;
+  --color-st-info-fg: #1e40af;
+  --color-st-ok-bg: #ecfdf5;
+  --color-st-ok-border: #059669;
+  --color-st-ok-fg: #065f46;
+  --color-st-empty-bg: #ffffff;
+  --color-st-empty-border: #8592a3;
+  --color-st-empty-fg: #475569;
+  --color-st-notinst-bg: #ffffff;
+  --color-st-notinst-border: #8592a3;
+  --color-st-notinst-fg: #475569;
+}
+
+html {
+  color-scheme: dark;
+  /* ກັນ focus / scrollIntoView ຖືກ TopBar (sticky) ແລະ BottomNav (fixed) ບັງ — WCAG 2.4.11
+     ໃຊ້ rem ເພື່ອໃຫ້ຂະຫຍາຍຕາມຂະໜາດຕົວອັກສອນ + ບວກ safe-area */
+  scroll-padding-top: calc(5rem + env(safe-area-inset-top));
+  scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+}
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7; /* ພາສາລາວມີສະຫຼະ/ວັນນະຍຸດຊ້ອນ */
+  font-weight: 400;
+}
+
+/* focus ring 2 px + offset 2 px ເຫັນໄດ້ທັງ 2 ທີມ */
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* ຕາໜ່າງ 3 ຖັນ: ບໍ່ເກີນ 3 ຖັນ; ເມື່ອພື້ນທີ່ແຄບ/ຕົວອັກສອນໃຫຍ່ (ຖັນແຄບກວ່າ 6rem) ຈະຫຼຸດເປັນ 2 ຫຼື 1 ຖັນ */
+.sb-grid3 {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(max(6rem, calc((100% - 1rem) / 3)), 1fr));
+}
+
+/* ຕົວເລກ/ລະຫັດ */
+.sb-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* soft press ເວລາກົດ */
+.sb-press {
+  transition: transform 150ms ease-out, background-color 150ms ease-out;
+}
+.sb-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* ກະພິບຊ້າ ສະເພາະ wrong / missing */
+@keyframes sb-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+.sb-blink {
+  animation: sb-blink 1.6s ease-in-out infinite;
+}
+
+/* ຖ້າຜູ້ໃຊ້ຂໍລົດ motion: ປິດທຸກ animation */
+@media (prefers-reduced-motion: reduce) {
+  .sb-blink {
+    animation: none;
+  }
+  .sb-press:active:not(:disabled) {
+    transform: none;
+  }
+  .animate-pulse,
+  .animate-spin {
+    animation: none;
+  }
+  /* ຕາໜ່າງກັນພາດ: ທຸກ animation / transition / smooth scroll ທີ່ເພີ່ມພາຍຫຼັງ ກໍຖືກປິດເມື່ອຜູ້ໃຊ້ຂໍລົດ motion */
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

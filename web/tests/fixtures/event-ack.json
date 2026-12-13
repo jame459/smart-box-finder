@@ -1,0 +1,1 @@
+{"kind":"event","slot":1,"event":"ack","correct":true,"uptime_ms":12500,"commandId":"command-001","status":"ok","message":"Operation armed"}
