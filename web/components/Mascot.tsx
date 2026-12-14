@@ -4,7 +4,7 @@ import { eyeColorVar, STATUS_META, type MascotEye } from "@/lib/statusMeta";
 // ຮູບແທ້ (F1) ຕ້ອງໃຊ້ fill="var(--mascot-eye)" ກັບຕາ ແລະ ຮັກສາ props ເດີມ
 // ກົດ: ຕ້ອງມີຂໍ້ຄວາມຂ້າງໆສະເໝີ — mascot ບໍ່ແທນຂໍ້ຄວາມສະຖານະ
 
-const SIZES = { sm: 48, md: 96, lg: 160 } as const;
+const SIZES = { xs: 32, sm: 48, md: 96, lg: 160 } as const;
 
 type MascotProps = {
   eye: MascotEye;

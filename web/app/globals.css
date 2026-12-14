@@ -1,110 +1,166 @@
 @import "tailwindcss";
 
-/* ===== Token ທີມມືດ (ຄ່າເລີ່ມຕົ້ນ) — ຫົວຂໍ້ 2.2 ແລະ 2.3 ຂອງແຜນ ===== */
+/* ===== Token ທີມມືດ (ຄ່າເລີ່ມຕົ້ນ) — R2b: "Midnight Green" (ຂຽວກາງຄືນ + lime #c5e33b) ແບບ iPhone; ທີມສະຫວ່າງ = ຟ້າ royal ຄືເກົ່າ =====
+   ຊື່ token ເດີມຄົງໄວ້; ທຸກຄູ່ຕົວອັກສອນ/ພື້ນ ຜ່ານ WCAG AA (ກວດດ້ວຍ scripts/contrast-check.mjs + tests/contrast.test.ts)
+   ກົດ: ສີ lime ໃຊ້ເປັນພື້ນ + ຕົວອັກສອນມືດ ຫຼື ຕົກແຕ່ງເທົ່ານັ້ນ — ບໍ່ເປັນຕົວອັກສອນເທິງພື້ນສະຫວ່າງ */
 @theme static {
-  --color-bg: #0f172a;
-  --color-fg: #f8fafc;
-  --color-card: #1b2336;
-  --color-muted: #272f42;
-  --color-muted-fg: #94a3b8;
-  --color-border: #6b7a8f;
-  --color-primary: #22c55e;
-  --color-on-primary: #0f172a;
-  --color-secondary: #334155;
-  --color-on-secondary: #f8fafc;
-  --color-accent: #22c55e;
-  --color-on-accent: #0f172a;
-  --color-destructive: #ef4444;
-  --color-on-destructive: #000000;
-  --color-info: #3b82f6;
-  --color-ring: #ffffff;
+  --color-bg:#08110f;
+  --color-page:#030807;
+  --color-fg:#f2fff6;
+  --color-card:#132420;
+  --color-muted:#1c332d;
+  --color-muted-fg:#a9c4b8;
+  --color-border:#5f8a7a;
+  /* ເສັ້ນບາງ (hairline) ແບ່ງລາຍການ/ຂອບບັດ — ຕົກແຕ່ງ ບໍ່ແມ່ນຂອບຂອງ control */
+  --color-sep:rgba(197, 227, 59, 0.16);
+  --color-primary:#c5e33b;
+  --color-primary2:#a3c21f;
+  --color-on-primary:#0b0f1f;
+  --color-secondary:#1c332d;
+  --color-on-secondary:#f2fff6;
+  --color-accent:#c5e33b;
+  --color-on-accent:#0b0f1f;
+  --color-destructive:#ff6b6b;
+  --color-on-destructive:#0b0f1f;
+  --color-info:#4cc3e0;
+  --color-ring:#c5e33b;
+  /* ຕົວອັກສອນລິ້ງ/ປຸ່ມຂໍ້ຄວາມສີຟ້າ (ສະຫວ່າງກວ່າ primary ເພື່ອອ່ານໄດ້ເທິງພື້ນມືດ) */
+  --color-link:#c5e33b;
+  --color-lime: #c5e33b;
+  --color-on-lime: #0b0f1f;
+  --color-butter: #ffe07a;
+  --color-on-butter: #0b0f1f;
+  /* ບັບເບິນ AI */
+  --color-ai:#172b26;
+  --color-on-ai:#f2fff6;
+  /* ແຖບເທິງ/ເມນູ (blur) + ທຶບສຳຮອງ; ຫົວແຊັດ */
+  --color-bar:rgba(8, 17, 15, 0.82);
+  --color-bar-solid:#08110f;
+  --color-hdr:#08110f;
+  --color-hdr-fg: #ffffff;
+  --color-hdr-sub: #d9f060;
+  /* ໃບໜ້າ avatar: ມືດ = ຂຽວ (ຕາ lime ອ່ານຊັດ) */
+  --color-face-hi: #3cc79a;
+  --color-face: #1f8f6a;
+  --color-face2: #146a4e;
+  --color-face-ring: #c5e33b;
+  /* ກະດຸມ Sokhen (ສອງທີມໃຊ້ຄ່າດຽວກັນ — ສີແບຣນ SCOT) */
+  --color-btn-hi: #ffd76a;
+  --color-btn: #f0b429;
+  --color-btn-lo: #d99a12;
+  --color-btn-rim: #c98a0a;
+  --color-btn-ink: #15491f;
+  --color-btn-off-hi: #d9d4c4;
+  --color-btn-off: #b8b2a0;
+  --color-btn-off-lo: #9c9684;
 
-  /* ສີສະຖານະ: ພື້ນ / ຂອບ / ຕົວອັກສອນ */
-  --color-st-neutral-bg: #272f42;
-  --color-st-neutral-border: #94a3b8;
-  --color-st-neutral-fg: #e2e8f0;
-  --color-st-warn-bg: #451a03;
-  --color-st-warn-border: #f59e0b;
-  --color-st-warn-fg: #fcd34d;
-  --color-st-danger-bg: #450a0a;
-  --color-st-danger-border: #ef4444;
-  --color-st-danger-fg: #fca5a5;
-  --color-st-info-bg: #172554;
-  --color-st-info-border: #3b82f6;
-  --color-st-info-fg: #93c5fd;
-  --color-st-ok-bg: #052e16;
-  --color-st-ok-border: #22c55e;
-  --color-st-ok-fg: #86efac;
-  --color-st-empty-bg: #1b2336;
-  --color-st-empty-border: #606e82;
-  --color-st-empty-fg: #cbd5e1;
-  --color-st-notinst-bg: #1b2336;
-  --color-st-notinst-border: #606e82;
-  --color-st-notinst-fg: #94a3b8;
+  /* ສີສະຖານະ: ພື້ນ / ຂອບ / ຕົວອັກສອນ — ໝົດ = ແດງ, ຄວນສັ່ງ (warn) = ສົ້ມ, ພໍ = ຂຽວ, ຂໍ້ມູນ = ຟ້າ */
+  --color-st-neutral-bg:#1c332d;
+  --color-st-neutral-border:#7fa496;
+  --color-st-neutral-fg:#e0f2ea;
+  --color-st-warn-bg:#4a2208;
+  --color-st-warn-border:#ff8a5b;
+  --color-st-warn-fg:#ffc4a5;
+  --color-st-danger-bg:#4d1117;
+  --color-st-danger-border:#ff6b6b;
+  --color-st-danger-fg:#ffb3b3;
+  --color-st-info-bg:#0f2f3a;
+  --color-st-info-border:#4cc3e0;
+  --color-st-info-fg:#a9e6f5;
+  --color-st-ok-bg:#0e3b2e;
+  --color-st-ok-border:#34d399;
+  --color-st-ok-fg:#a7f3d0;
+  --color-st-empty-bg:#132420;
+  --color-st-empty-border:#5f8a7a;
+  --color-st-empty-fg:#cfe5da;
+  --color-st-notinst-bg:#132420;
+  --color-st-notinst-border:#5f8a7a;
+  --color-st-notinst-fg:#a9c4b8;
 
-  --font-sans: var(--font-noto-lao), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui,
+    var(--font-noto-lao), "Noto Sans Lao", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --radius-card: 16px;
-  --radius-button: 14px;
+  --radius-card: 18px;
+  --radius-button: 12px;
 }
 
-/* ===== ທີມສະຫວ່າງ — ຊື່ token ດຽວກັນ ປ່ຽນຄ່າ ===== */
+/* ===== ທີມສະຫວ່າງ — ຊື່ token ດຽວກັນ ປ່ຽນຄ່າ (ພື້ນມ່ວງ/ຟ້າອ່ອນ, ຫົວແຊັດແຖບຟ້າ) ===== */
 [data-theme="light"] {
-  --color-bg: #f8fafc;
-  --color-fg: #0f172a;
+  --color-bg: #f3f5ff;
+  --color-page: #c9d3ff;
+  --color-fg: #0b0f1f;
   --color-card: #ffffff;
-  --color-muted: #f2f3f4;
-  --color-muted-fg: #475569;
-  --color-border: #7d8a9c;
-  --color-primary: #334155;
+  --color-muted: #e8edff;
+  --color-muted-fg: #4a5174;
+  --color-border: #7a85b8;
+  --color-sep: rgba(26, 86, 255, 0.14);
+  --color-primary: #1a56ff;
+  --color-primary2: #0f3fd6;
   --color-on-primary: #ffffff;
-  --color-secondary: #475569;
+  --color-secondary: #3a4a8c;
   --color-on-secondary: #ffffff;
-  --color-accent: #059669;
-  --color-on-accent: #000000;
-  --color-destructive: #dc2626;
+  --color-accent: #3f7300;
+  --color-on-accent: #ffffff;
+  --color-destructive: #c62828;
   --color-on-destructive: #ffffff;
-  --color-info: #2563eb;
-  --color-ring: #334155;
+  --color-info: #1a56ff;
+  --color-ring: #0f3fd6;
+  --color-link: #1a56ff;
+  --color-ai: #ffffff;
+  --color-on-ai: #0b0f1f;
+  --color-bar: rgba(255, 255, 255, 0.84);
+  --color-bar-solid: #ffffff;
+  --color-hdr: #1546d9;
+  --color-hdr-fg: #ffffff;
+  --color-hdr-sub: #d9f060;
+  --color-face-hi: color-mix(in srgb, #1a56ff 65%, white);
+  --color-face: #1a56ff;
+  --color-face2: #0f3fd6;
+  --color-face-ring: #1b5e2a;
 
-  --color-st-neutral-bg: #f2f3f4;
-  --color-st-neutral-border: #64748b;
-  --color-st-neutral-fg: #334155;
-  --color-st-warn-bg: #fffbeb;
-  --color-st-warn-border: #d97706;
-  --color-st-warn-fg: #92400e;
-  --color-st-danger-bg: #fef2f2;
-  --color-st-danger-border: #dc2626;
-  --color-st-danger-fg: #991b1b;
-  --color-st-info-bg: #eff6ff;
-  --color-st-info-border: #2563eb;
-  --color-st-info-fg: #1e40af;
-  --color-st-ok-bg: #ecfdf5;
-  --color-st-ok-border: #059669;
-  --color-st-ok-fg: #065f46;
+  --color-st-neutral-bg: #eef0fa;
+  --color-st-neutral-border: #7a85b8;
+  --color-st-neutral-fg: #343c63;
+  --color-st-warn-bg: #fff1e8;
+  --color-st-warn-border: #d9480f;
+  --color-st-warn-fg: #8f3208;
+  --color-st-danger-bg: #fdecec;
+  --color-st-danger-border: #c62828;
+  --color-st-danger-fg: #8f1b1b;
+  --color-st-info-bg: #e8eeff;
+  --color-st-info-border: #1a56ff;
+  --color-st-info-fg: #1a3fb8;
+  --color-st-ok-bg: #e6f6ec;
+  --color-st-ok-border: #1f9d55;
+  --color-st-ok-fg: #14663a;
   --color-st-empty-bg: #ffffff;
-  --color-st-empty-border: #8592a3;
-  --color-st-empty-fg: #475569;
+  --color-st-empty-border: #8590c0;
+  --color-st-empty-fg: #4a5174;
   --color-st-notinst-bg: #ffffff;
-  --color-st-notinst-border: #8592a3;
-  --color-st-notinst-fg: #475569;
+  --color-st-notinst-border: #8590c0;
+  --color-st-notinst-fg: #4a5174;
 }
 
 html {
   color-scheme: dark;
-  /* ກັນ focus / scrollIntoView ຖືກ TopBar (sticky) ແລະ BottomNav (fixed) ບັງ — WCAG 2.4.11
+  /* ກັນ focus / scrollIntoView ຖືກ TopBar (sticky) ບັງ (C6 ເອົາ BottomNav ອອກແລ້ວ) — WCAG 2.4.11
      ໃຊ້ rem ເພື່ອໃຫ້ຂະຫຍາຍຕາມຂະໜາດຕົວອັກສອນ + ບວກ safe-area */
-  scroll-padding-top: calc(5rem + env(safe-area-inset-top));
-  scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+  scroll-padding-top: calc(7.5rem + env(safe-area-inset-top));
+  scroll-padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
 }
 html[data-theme="light"] {
   color-scheme: light;
 }
 
+/* ພື້ນຫຼັງ: ສີ page ຢູ່ canvas; gradient + ລາຍໝີ່ ຢູ່ຊັ້ນ fixed ດ້ານຫຼັງ (ເບິ່ງ .sb-bgfx / .sb-pat) */
+html {
+  background: var(--color-page);
+}
+
 body {
-  background: var(--color-bg);
   color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.7; /* ພາສາລາວມີສະຫຼະ/ວັນນະຍຸດຊ້ອນ */
@@ -169,4 +225,228 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ===== R2: ແບບ iPhone ===== */
+
+/* ພື້ນຫຼັງ: gradient ອ່ອນ + ລາຍໝີ່ (SVG mask) ຈາງໆ — fixed ຢູ່ຫຼັງທຸກໜ້າ; ບັດ/ບັບເບິນທຶບ ຈຶ່ງບໍ່ກະທົບການອ່ານ */
+:root {
+  --sb-pat-color: #c5e33b;
+  --sb-pat-op: 0.05;
+  --sb-glow-a: color-mix(in srgb, #1f8f6a 30%, transparent);
+  --sb-glow-b: color-mix(in srgb, #c5e33b 14%, transparent);
+  --sb-bg2: #0c1916;
+}
+[data-theme="light"] {
+  --sb-pat-color: #1a56ff;
+  --sb-pat-op: 0.07;
+  --sb-glow-a: color-mix(in srgb, #1a56ff 22%, transparent);
+  --sb-glow-b: color-mix(in srgb, #c5e33b 20%, transparent);
+  --sb-bg2: #e6ebff;
+}
+.sb-bgfx,
+.sb-pat {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.sb-bgfx {
+  background:
+    radial-gradient(110% 55% at 100% 0%, var(--sb-glow-a), transparent 65%),
+    radial-gradient(100% 50% at 0% 100%, var(--sb-glow-b), transparent 65%),
+    linear-gradient(180deg, var(--color-bg), var(--sb-bg2));
+}
+.sb-pat {
+  background: var(--sb-pat-color);
+  opacity: var(--sb-pat-op);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M22 2 42 22 22 42 2 22Z'/%3E%3Cpath d='M22 11 33 22 22 33 11 22Z' stroke-width='1.2'/%3E%3Cpath d='M0 0 4 4M44 0 40 4M0 44 4 40M44 44 40 40' stroke-width='1.2'/%3E%3C/g%3E%3Crect x='19.5' y='19.5' width='5' height='5' transform='rotate(45 22 22)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M22 2 42 22 22 42 2 22Z'/%3E%3Cpath d='M22 11 33 22 22 33 11 22Z' stroke-width='1.2'/%3E%3Cpath d='M0 0 4 4M44 0 40 4M0 44 4 40M44 44 40 40' stroke-width='1.2'/%3E%3C/g%3E%3Crect x='19.5' y='19.5' width='5' height='5' transform='rotate(45 22 22)'/%3E%3C/svg%3E");
+  -webkit-mask-size: 44px 44px;
+  mask-size: 44px 44px;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}
+@media (forced-colors: active) {
+  .sb-bgfx,
+  .sb-pat {
+    display: none;
+  }
+}
+
+/* ເສັ້ນບາງແທນຂອບ 2 px (ຄອບທັງແອັບ): ຂອບເສັ້ນປະຍັງເຫັນຊັດ; ຂອບບັດ (ບໍ່ແມ່ນ control) ເປັນເສັ້ນຈາງ ສ່ວນ control ຄົງສີ --color-border (≥ 3:1) */
+.border-2 {
+  border-width: 1px;
+}
+.border-b-2 {
+  border-bottom-width: 1px;
+}
+.border-t-2 {
+  border-top-width: 1px;
+}
+.border-l-2 {
+  border-left-width: 1px;
+}
+.border-r-2 {
+  border-right-width: 1px;
+}
+.border-2.border-dashed {
+  border-width: 1.5px;
+}
+.rounded-card.border-border,
+.border-b-2.border-border,
+.border-t-2.border-border,
+.border-l-2.border-border,
+.border-r-2.border-border {
+  border-color: var(--color-sep);
+}
+.border-muted {
+  border-color: var(--color-sep);
+}
+
+/* ແຖບໂປ່ງ blur (ແຖບເທິງ, sidebar, composer); ບໍ່ຮອງຮັບ backdrop-filter → ທຶບ */
+.sb-bar,
+.sb-bar-top {
+  background: var(--color-bar-solid);
+}
+.sb-bar {
+  border-bottom: 1px solid var(--color-sep);
+}
+.sb-bar-top {
+  border-top: 1px solid var(--color-sep);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .sb-bar,
+  .sb-bar-top {
+    background: var(--color-bar);
+    -webkit-backdrop-filter: saturate(180%) blur(22px);
+    backdrop-filter: saturate(180%) blur(22px);
+  }
+}
+/* ຫົວແຊັດ iMessage: ທີມສະຫວ່າງ = ແຖບຟ້າເຕັມ ຕົວຂາວ; ທີມມືດ = ແຖບ blur */
+.sb-hdr {
+  color: var(--color-hdr-fg);
+}
+[data-theme="light"] .sb-hdr {
+  background: linear-gradient(180deg, #1a56ff, var(--color-hdr));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+.sb-hdr-btn {
+  color: var(--color-link);
+}
+[data-theme="light"] .sb-hdr .sb-hdr-btn {
+  color: #ffffff;
+}
+[data-theme="light"] .sb-hdr :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* ບັບເບິນແຊັດ + ຫາງ (ຫາງເປັນ mask ຮູບໂຄ້ງ ສີຕາມບັບເບິນ ຜ່ານ background: inherit) */
+.sb-bub {
+  position: relative;
+}
+.sb-bub::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 18px;
+  height: 20px;
+  background: inherit;
+  pointer-events: none;
+}
+.sb-bub-in::before {
+  left: -7px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Cpath d='M14 0v16H5C9 14 13 9 14 0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Cpath d='M14 0v16H5C9 14 13 9 14 0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.sb-bub-out::before {
+  right: -7px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Cpath d='M0 0v16h9C5 14 1 9 0 0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Cpath d='M0 0v16h9C5 14 1 9 0 0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.sb-bub-out {
+  background: linear-gradient(160deg, var(--color-primary), var(--color-primary2));
+  color: var(--color-on-primary);
+}
+
+/* ຈຸດ "ກຳລັງພິມ" 3 ຈຸດ */
+.sb-typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 0.75rem 0.875rem;
+}
+.sb-typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-muted-fg);
+  animation: sb-typing 1.2s infinite;
+}
+.sb-typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.sb-typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes sb-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-typing i {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+/* segmented control ແບບ iOS — ຢູ່ໃນ @layer components ເພື່ອໃຫ້ utility (hidden, xl:flex) ຊະນະ */
+@layer components {
+  .sb-seg {
+    display: inline-flex;
+    gap: 2px;
+    border-radius: 10px;
+    background: var(--color-muted);
+    padding: 2px;
+  }
+  .sb-seg-btn {
+    min-height: 44px;
+    min-width: 44px;
+    border-radius: 8px;
+    padding: 0 0.875rem;
+    font-weight: 600;
+    color: var(--color-fg);
+  }
+  .sb-seg-btn[aria-pressed="true"] {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+}
+
+/* ຊ່ອງພິມໃນ pill: ວົງ focus ຢູ່ທີ່ pill (focus-within) ບໍ່ແມ່ນຮອບ textarea ເປົ່າໆ */
+.sb-bare-focus:focus-visible {
+  outline: none;
+}
+
+/* โลโก้ SCOT ຕາມທີມ: ມືດ (ຄ່າເລີ່ມຕົ້ນ) ສະແດງ -dark; ສະຫວ່າງ ສະແດງ -light — ອີກອັນ display:none (ບໍ່ຢູ່ໃນ a11y tree) */
+.sb-logo {
+  display: inline-block;
+}
+.sb-logo-light {
+  display: none;
+}
+[data-theme="light"] .sb-logo-light {
+  display: inline-block;
+}
+[data-theme="light"] .sb-logo-dark {
+  display: none;
 }

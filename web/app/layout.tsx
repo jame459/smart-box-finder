@@ -18,8 +18,7 @@ export const metadata: Metadata = {
   title: { default: TEXT.appName, template: `%s · ${TEXT.appName}` },
   description: TEXT.manifest.description,
   applicationName: TEXT.appName,
-  // ໄອຄອນ apple ເປັນ placeholder ເລຂາຄະນິດ (ບໍ່ແມ່ນ mascot) — ຈະປ່ຽນເມື່ອມີໂລໂກ້ (Q1/F1)
-  icons: { apple: "/icons/icon-192.png" },
+  // ໄອຄອນ apple/favicon ມາຈາກ file convention: app/apple-icon.png + app/favicon.ico (ໄອຄອນກະດຸມ SCOT)
 };
 
 // ບໍ່ປິດ zoom; viewport-fit=cover ສຳລັບ safe area
@@ -42,7 +41,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="mx-auto min-h-dvh w-full max-w-120">
+      <body className="mx-auto min-h-dvh w-full max-w-120 md:max-w-none">
+        {/* ພື້ນຫຼັງ R2: gradient + ລາຍໝີ່ ຈາງໆ ຢູ່ຫຼັງທຸກໜ້າ (ບັດ/ບັບເບິນທຶບ) */}
+        <div className="sb-bgfx" aria-hidden="true" />
+        <div className="sb-pat" aria-hidden="true" />
         <ThemeSync />
         {children}
       </body>

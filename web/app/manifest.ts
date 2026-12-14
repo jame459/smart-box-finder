@@ -4,7 +4,7 @@ import { THEME_COLORS } from "@/lib/theme";
 
 // PWA manifest → /manifest.webmanifest (Next ໃສ່ <link rel="manifest"> ໃຫ້ເອງ)
 // ຍັງບໍ່ມີ service worker (ລໍຄຳຕອບ Q10) — manifest ນີ້ເຮັດໃຫ້ "ເພີ່ມໄປໜ້າຈໍຫຼັກ" ເປີດແບບ standalone ໄດ້ເທົ່ານັ້ນ
-// ໄອຄອນ /icons/* ເປັນ placeholder ຮູບເລຂາຄະນິດຊົ່ວຄາວ (ບໍ່ແມ່ນ mascot/ໂລໂກ້) — ປ່ຽນເມື່ອ Q1 ຕັດສິນ
+// ໄອຄອນ /icons/* = ໄອຄອນ "ກະດຸມ" ຂອງ SCOT (ກະດຸມສີເຫຼືອງ 4 ຮູ + ຕໍ່ໄໝ ເທິງພື້ນຂຽວມືດ); favicon.ico + apple-icon.png ຢູ່ໃນ app/ (file convention ຂອງ Next)
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: TEXT.manifest.name,

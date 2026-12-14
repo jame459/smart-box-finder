@@ -8,7 +8,9 @@ import { SimulatedChip } from "@/components/SimulatedChip";
 import { Button } from "@/components/ui/Button";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { StatCards, TABLE_CLASS, TABLE_WRAP, TD_CLASS, TH_CLASS } from "@/components/ui/StatCards";
 import { TextField } from "@/components/ui/TextField";
+import { formatDateTime } from "@/lib/format";
 import { findSlotForBox, type BoxSlotInfo } from "@/lib/slotLookup";
 import { GROUP_CLASSES, STATUS_META } from "@/lib/statusMeta";
 import { TEXT } from "@/lib/text";
@@ -90,7 +92,7 @@ export function BoxList() {
   }
 
   return (
-    <main className="flex min-h-[calc(100dvh-11rem)] flex-col gap-4 p-4">
+    <main className="flex min-h-[calc(100dvh-8rem)] flex-col gap-4 p-4">
       <div className="relative">
         <TextField
           label={TEXT.boxes.searchLabel}
@@ -142,17 +144,88 @@ export function BoxList() {
       {load.kind === "ready" && load.boxes.length > 0 ? (
         <ul
           aria-label={TEXT.boxes.listLabel}
-          className="flex flex-col rounded-card border-2 border-border bg-card"
+          className="flex flex-col rounded-card border-2 border-border bg-card md:grid md:grid-cols-2 md:gap-3 md:rounded-none md:border-0 md:bg-transparent xl:hidden"
         >
           {load.boxes.map((box) => (
-            <li key={box.code} className="border-b-2 border-muted last:border-b-0">
+            <li
+              key={box.code}
+              className="border-b-2 border-muted last:border-b-0 md:overflow-hidden md:rounded-card md:border-2 md:border-border md:bg-card md:last:border-b-2"
+            >
               <BoxRow box={box} slot={rowSlot(box.code)} />
             </li>
           ))}
         </ul>
       ) : null}
 
-      <LinkButton href="/register" className="mt-auto min-h-14 w-full">
+      {load.kind === "ready" && load.boxes.length > 0 ? (
+        <>
+          <StatCards
+            label={TEXT.boxes.listLabel}
+            stats={[
+              { key: "total", label: TEXT.responsive.stat.boxesTotal, value: load.boxes.length },
+              {
+                key: "onShelf",
+                label: TEXT.responsive.stat.onShelf,
+                value: slots.kind === "ready" ? load.boxes.filter((b) => findSlotForBox(slots.slots, b.code)).length : "—",
+                tone: "ok",
+              },
+              {
+                key: "notOnShelf",
+                label: TEXT.responsive.stat.notOnShelf,
+                value: slots.kind === "ready" ? load.boxes.filter((b) => !findSlotForBox(slots.slots, b.code)).length : "—",
+              },
+            ]}
+          />
+          <div className={TABLE_WRAP}>
+            <table className={TABLE_CLASS}>
+              <caption className="sr-only">{TEXT.boxes.listLabel}</caption>
+              <thead>
+                <tr>
+                  <th scope="col" className={TH_CLASS}>{TEXT.responsive.th.name}</th>
+                  <th scope="col" className={TH_CLASS}>{TEXT.responsive.th.code}</th>
+                  <th scope="col" className={TH_CLASS}>{TEXT.responsive.th.slot}</th>
+                  <th scope="col" className={TH_CLASS}>{TEXT.responsive.th.created}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {load.boxes.map((box) => {
+                  const rs = rowSlot(box.code);
+                  const info = rs.kind === "ready" ? rs.info : null;
+                  return (
+                    <tr key={box.code}>
+                      <td className={TD_CLASS}>
+                        <Link href={`/boxes/${encodeURIComponent(box.code)}`} className="sb-press inline-flex min-h-11 min-w-11 items-center font-semibold underline underline-offset-4">
+                          {box.name}
+                        </Link>
+                      </td>
+                      <td className={`${TD_CLASS} sb-code`}>{box.code}</td>
+                      <td className={TD_CLASS}>
+                        {rs.kind === "loading" ? (
+                          <span className="text-muted-fg">{TEXT.boxes.slotChecking}</span>
+                        ) : rs.kind === "error" ? (
+                          <span className="text-muted-fg">{TEXT.boxes.slotUnreadable}</span>
+                        ) : info ? (
+                          <span className={`inline-flex min-h-8 items-center rounded-full border-2 px-3 text-sm font-semibold ${GROUP_CLASSES[STATUS_META[info.status].group]}`}>
+                            {TEXT.boxes.slotLabel} {info.slot} · {TEXT.status[info.status]}
+                          </span>
+                        ) : (
+                          <span className="inline-flex min-h-8 items-center rounded-full border-2 border-st-empty-border bg-st-empty-bg px-3 text-sm font-semibold text-st-empty-fg">
+                            {TEXT.boxes.notOnShelf}
+                          </span>
+                        )}
+                        {info?.source === "mock" ? <SimulatedChip className="ml-2 text-muted-fg" /> : null}
+                      </td>
+                      <td className={`${TD_CLASS} text-muted-fg`}>{formatDateTime(box.createdAt)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ) : null}
+
+      <LinkButton href="/register" className="mt-auto min-h-14 w-full md:w-fit md:self-end md:px-8">
         <Plus aria-hidden="true" className="size-5" />
         {TEXT.boxes.register}
       </LinkButton>

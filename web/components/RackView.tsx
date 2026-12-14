@@ -14,13 +14,10 @@ import { Button } from "@/components/ui/Button";
 import { formatAge, formatClock } from "@/lib/format";
 import { useOnline } from "@/lib/hooks/useOnline";
 import { usePolling } from "@/lib/hooks/usePolling";
-import { isSlotsResponse } from "@/lib/slotsResponse";
+import { isSlotsResponse, SLOTS_CACHE_KEY } from "@/lib/slotsResponse";
 import { countSimulated } from "@/lib/slotSummary";
 import { TEXT } from "@/lib/text";
 import type { SlotsResponse, SlotView } from "@/lib/types";
-
-// key ຂອງ cache ຊັ້ນວາງໃນ localStorage (v1 = ຮູບແບບ SlotsResponse ປັດຈຸບັນ)
-const SLOTS_CACHE_KEY = "sbf-slots-cache-v1";
 
 // ໜ້າຊັ້ນວາງ: poll /api/slots ທຸກ 10 ວິ, ສະແດງສະຫຼຸບ + 6 ບັດ + sheet ລາຍລະອຽດ
 // ອອບລາຍ / ເຊີບເວີຕໍ່ບໍ່ໄດ້ → ໃຊ້ຂໍ້ມູນ cache ລ່າສຸດ ພ້ອມເວລາ + ປ້າຍ "ຂໍ້ມູນເກົ່າ" (ຈໍ ⑧ ຂອງ mockup)

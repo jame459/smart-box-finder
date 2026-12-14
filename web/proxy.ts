@@ -10,10 +10,12 @@ export function proxy(request: NextRequest) {
     if (pathname.startsWith("/api/")) {
       return NextResponse.json({ error: "bad url", field: "code" }, { status: 400 });
     }
-    return NextResponse.redirect(new URL("/boxes/%20", request.url));
+    // ໜ້າສະຕັອກ → /stock/%20 (404 ຂອງໜ້າສະຕັອກ); ອື່ນໆ → /boxes/%20 ຄືເດີມ
+    const base = pathname.startsWith("/stock") ? "/stock/%20" : "/boxes/%20";
+    return NextResponse.redirect(new URL(base, request.url));
   }
 }
 
 export const config = {
-  matcher: ["/boxes/:path*", "/api/boxes/:path*"],
+  matcher: ["/boxes/:path*", "/api/boxes/:path*", "/stock/:path*", "/api/stock/:path*"],
 };

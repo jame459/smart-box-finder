@@ -35,7 +35,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
       }}
       className="m-0 mt-auto w-full max-w-none bg-transparent p-0 text-fg backdrop:bg-black/60"
     >
-      <div className="mx-auto w-full max-w-120 rounded-t-card border-2 border-b-0 border-border bg-card p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+      <div className="mx-auto max-h-[90dvh] w-full max-w-120 overflow-y-auto rounded-t-card border-2 border-b-0 border-border bg-card p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 id={titleId} className="text-[22px] leading-[1.4] font-bold">
             {title}

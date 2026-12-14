@@ -15,3 +15,14 @@ export function formatClock(ms: number): string {
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
+
+// ວັນທີ-ເວລາແບບຄົງທີ່ "DD/MM/YYYY HH:mm" (ເຂດເວລາວຽງຈັນ UTC+7 ບໍ່ມີ DST) ບໍ່ຂຶ້ນກັບເຄື່ອງ server/client
+// ແລະ ບໍ່ພຶ່ງ ICU — ຮູບແບບດຽວກັບ "ໝົດປະມານ 17/12/2026" ໃນໜ້າສະຕັອກ
+export function formatDateTime(iso: string): string {
+  const ms = new Date(iso).getTime();
+  if (Number.isNaN(ms)) return "—";
+  // ເລື່ອນເວລາ +7 ຊົ່ວໂມງ ແລ້ວອ່ານເປັນ UTC
+  const d = new Date(ms + 7 * 60 * 60 * 1000);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${pad(d.getUTCDate())}/${pad(d.getUTCMonth() + 1)}/${d.getUTCFullYear()} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
+}

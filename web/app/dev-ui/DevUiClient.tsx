@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { EmptyState } from "@/components/EmptyState";
+import { ChatGallery } from "./ChatGallery";
 import { Mascot } from "@/components/Mascot";
 import { Banner } from "@/components/ui/Banner";
 import { Button } from "@/components/ui/Button";
@@ -143,6 +144,10 @@ export function DevUiClient() {
           description={T.emptyDesc}
           action={<Button>{T.emptyAction}</Button>}
         />
+      </Section>
+
+      <Section title="Chat (C5)">
+        <ChatGallery />
       </Section>
     </main>
   );

@@ -6,13 +6,13 @@ import manifest from "@/app/manifest";
 describe("PWA manifest", () => {
   const m = manifest();
 
-  it("ຊື່ລາວ + standalone + ສີພື້ນ #0F172A + start_url", () => {
+  it("ຊື່ລາວ + standalone + ສີພື້ນ #08110F + start_url", () => {
     expect(m.name).toMatch(/ຊອກກ່ອງ/u);
     expect(m.short_name).toBe("ຊອກກ່ອງ");
     expect(m.lang).toBe("lo");
     expect(m.display).toBe("standalone");
-    expect(m.background_color).toBe("#0F172A");
-    expect(m.theme_color).toBe("#0F172A");
+    expect(m.background_color).toBe("#08110F");
+    expect(m.theme_color).toBe("#08110F");
     expect(m.start_url).toBe("/");
   });
 

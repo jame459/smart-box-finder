@@ -16,7 +16,7 @@ type RackGridProps = {
 
 export function RackGrid({ slots, ageOf, onSelect }: RackGridProps) {
   return (
-    <>
+    <div className="flex flex-col gap-3 md:grid md:grid-cols-2 md:items-start md:gap-4">
       {ROWS.map((row) => (
         <section key={row.label} className="flex flex-col gap-2">
           <h2 className="text-base leading-[1.4] font-semibold text-muted-fg">{row.label}</h2>
@@ -30,6 +30,6 @@ export function RackGrid({ slots, ageOf, onSelect }: RackGridProps) {
           </div>
         </section>
       ))}
-    </>
+    </div>
   );
 }

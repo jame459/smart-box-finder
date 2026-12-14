@@ -34,9 +34,9 @@ function validateCode(code: string): string | undefined {
 
 // ຟອມລົງທະບຽນກ່ອງ: ກວດທັນທີ, ກົດບັນທຶກຊ້ຳບໍ່ໄດ້, ຜິດພາດບໍ່ລ້າງຂໍ້ມູນທີ່ພິມ
 // (ຈຳນວນ/ຂະໜາດ ລໍຄຳຕອບ Q4 — ຍັງບໍ່ມີ field)
-export function BoxForm({ initialCode }: { initialCode: string }) {
+export function BoxForm({ initialCode, initialName = "" }: { initialCode: string; initialName?: string }) {
   const [code, setCode] = useState(initialCode);
-  const [name, setName] = useState("");
+  const [name, setName] = useState(initialName);
   const [errors, setErrors] = useState<Errors>({});
   // ຖ້າຜູ້ໃຊ້ເປີດໜ້າດ້ວຍ ?code= ທີ່ຜິດ ໃຫ້ບອກທັນທີ
   const [touched, setTouched] = useState<{ code: boolean; name: boolean }>({
@@ -136,7 +136,7 @@ export function BoxForm({ initialCode }: { initialCode: string }) {
 
   if (saved) {
     return (
-      <main className="flex min-h-[calc(100dvh-11rem)] flex-col gap-4 p-4">
+      <main className="flex min-h-[calc(100dvh-8rem)] flex-col gap-4 p-4">
         <div className="my-auto flex flex-col items-center gap-3 text-center">
           <Mascot eye="happy" size="lg" />
           <h2 className="text-[22px] leading-[1.4] font-bold">{TEXT.register.saved}</h2>
@@ -172,7 +172,7 @@ export function BoxForm({ initialCode }: { initialCode: string }) {
         onSubmit={onSubmit}
         noValidate
         aria-busy={saving || undefined}
-        className="flex min-h-[calc(100dvh-11rem)] flex-col gap-4"
+        className="flex min-h-[calc(100dvh-8rem)] flex-col gap-4"
       >
         <div className="flex items-start gap-2">
           <div className="min-w-0 flex-1">

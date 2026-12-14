@@ -111,7 +111,7 @@ export function ScanView() {
     }
   }, []);
 
-  // ເລື່ອນໃຫ້ເຫັນຜົນເມື່ອໄດ້ຜົນ — div ຜົນມີ scroll-margin ກັນ BottomNav (fixed) ແລະ TopBar ບັງ
+  // ເລື່ອນໃຫ້ເຫັນຜົນເມື່ອໄດ້ຜົນ — div ຜົນມີ scroll-margin ກັນ TopBar (sticky) ບັງ ແລະ safe-area ລຸ່ມ
   useEffect(() => {
     if (result.kind !== "none" && result.kind !== "loading") {
       resultRef.current?.scrollIntoView({ block: "nearest" });
@@ -285,7 +285,7 @@ export function ScanView() {
       <div
         ref={resultRef}
         aria-live="polite"
-        className="flex scroll-mt-20 scroll-mb-[calc(7.5rem+env(safe-area-inset-bottom))] flex-col gap-3"
+        className="flex scroll-mt-20 scroll-mb-[calc(1rem+env(safe-area-inset-bottom))] flex-col gap-3"
       >
         {result.kind === "loading" ? (
           <p className="text-muted-fg">{TEXT.scan.searching}</p>

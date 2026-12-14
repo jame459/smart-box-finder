@@ -6,8 +6,8 @@ export const DEFAULT_THEME: Theme = "dark";
 
 // ສີ meta theme-color ຕາມທີມ (ຄ່າຄືກັບ --color-bg)
 export const THEME_COLORS: Record<Theme, string> = {
-  dark: "#0F172A",
-  light: "#F8FAFC",
+  dark: "#08110F",
+  light: "#1546D9",
 };
 
 // ສະຄຣິບທີ່ແລ່ນໃນ <head> ກ່ອນ paint — ອ່ານທີມທີ່ຈື່ໄວ້ ບໍ່ໃຫ້ກະພິບຂາວ

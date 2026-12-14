@@ -18,6 +18,10 @@
 >
 > ສະບັບ 3: Sokhen AI + ຄຳທັກທາຍ (CQ2), ບັນທຶກຮັບ/ເບີກ + ທຳນາຍ + ຂໍ້ມູນເດໂມແຍກ (CQ4), ແຈ້ງເຕືອນໃນແອັບ (CQ5), ບໍ່ໃຊ້ສຽງ (CQ6) — ສະບັບ 2: ເມນູແບບ A, `/` = Chat, `/shelf`, ເອົາ BottomNav ອອກ (CQ3)
 >
+> **ບັນທຶກ 14 ທ.ວ. (ມື້ 5 ຂອງ worker):** ແກ້ຈາກລາຍງານ tester ຮອບ 4 — (1) **ຮັບຂອງບາງສ່ວນ = ຮັບຄັ້ງດຽວແລ້ວປິດໃບ (ຄົງພຶດຕິກຳເດີມ)** ແຕ່ມີ Sheet ຢືນຢັນໃນແອັບເມື່ອຮັບໜ້ອຍ/ເກີນກວ່າທີ່ສັ່ງ, hint ຖືກຕາມຄວາມຈິງ, ໃບ received ເກັບ `receivedQty` ຕໍ່ລາຍການ + ສະແດງ "ຮັບ X / ສັ່ງ Y"; **ຮັບຫຼາຍຮອບ (ໃບຄ້າງ `partial`) = ຫຼັງ present** (ຍັງບໍ່ເຮັດ); (2) ຮັບເກີນ → ເຕືອນ+ຢືນຢັນ (API ສົ່ງ `short`/`over` ບໍ່ບລັອກ); (3) ປຸ່ມ disabled ມີເຫດຜົນຕິດ (`aria-describedby`); (4) ຟອນ 200%: ເຊື່ອງປ້າຍ ເມນູ/ສົ່ງ/ຢຸດ ເມື່ອ `rem` ຂອງ media query ໃຫຍ່ (ບໍ່ກະທົບ 100%); ທົດສະນິຍົມ: ຄົງໄວ້. ຕໍ່ໄປ: C19 ສະຄຣິບເດໂມ (ບໍ່ໄດ້ເຮັດ).
+>
+> **ແກ້ຕາມ tester ຮອບ 5 (14 ທ.ວ.):** rules ຮັບຊື່ບາງສ່ວນ+ໜ່ວຍ (ຕັດ "ຈຳນວນ+ໜ່ວຍ" ກ່ອນຄົ້ນຊື່), ຄຳອ່ອນ ຮັບ/ສັ່ງ/ເອົາ…ອອກ/ເຂົ້າສາງ (ຕ້ອງມີກ່ອງ), ເລກຄຳລາວ (ສິບ ຊາວ ຮ້ອຍ…), ໜ່ວຍຜິດ → ເຕືອນໃນບັດ, ເລກຕິດລົບ → ບອກ; ຟອນ 200% ເຊົາໃຊ້ media query rem (ໃຊ້ wrap + container query ຂອງ TopBar); chip off/ເຊີບເວີລົ້ມ; ຂໍ້ຄວາມຟອງຮ່າງບໍ່ບອກສະຖານະທີ່ຈະຂັດກັບບັດ.
+>
 > ສະຖານະ (ສະບັບ 5): **ວຽກກ່ອນ present ເລີ່ມໄດ້ເລີຍ — ເລີ່ມ C8 + C11 + C1** ($0, ບໍ່ຕ້ອງມີ key); C14 (gemini) ກຳນົດ ສຸກ 18 ທ.ວ. — **ລໍ CQ12 + key ຂອງຜູ້ໃຊ້ ກ່ອນວັນນັ້ນ**; C17 (anthropic) ຫຼັງໄດ້ທຶນ; C20 (login) ຫຼັງ present
 > ອ່ານຄູ່ກັບ `docs/frontend/PLAN.md` (T0–T14 ເຮັດແລ້ວ — ກົດຫົວຂໍ້ 0 ຂອງ PLAN ໃຊ້ກັບທຸກວຽກໃນໄຟລ໌ນີ້ດ້ວຍ) ແລະ `docs/PROJECT_NOTES.md` ຫົວຂໍ້ 12–14
 > ຫຼັກ UX ຈາກ skill `ui-ux-pro-max` (ux-guidelines.csv ແຖວ 35, 44, 92–93, 114–118; products.csv ແຖວ 18 "AI/Chatbot Platform"); ຂໍ້ມູນ Claude (ຫົວຂໍ້ 3.6) ຈາກ skill `claude-api` (cache 2026-10-06); **ຂໍ້ມູນ Gemini ທຸກຢ່າງ (ຊື່ model, ໂຄຕ້າ, ເງື່ອນໄຂ, SDK) planner ບໍ່ໄດ້ກວດ — worker ຕ້ອງກວດຈາກເອກະສານທາງການຂອງ Google ກ່ອນຂຽນ ຫ້າມເດົາ**
@@ -347,7 +351,7 @@ interface OrderRepository { list(status?): Promise<Order[]>; create(d: OrderDraf
 | ເຊີບເວີຕໍ່ບໍ່ໄດ້ | ຂໍ້ຄວາມທີ່ພິມບໍ່ຫາຍ + "ລອງໃໝ່"; ກະເບື້ອງຟີເຈີ (6.5) |
 
 ### 6.5 ເມື່ອ chat ໃຊ້ບໍ່ໄດ້ເລີຍ (`off` / ເຊີບເວີຕໍ່ບໍ່ໄດ້)
-- `/` ສະແດງ banner (`role="status"`) + **ກະເບື້ອງ 8 ຟີເຈີ** + ສະຫຼຸບຊັ້ນວາງ/ແຈ້ງເຕືອນ (ຈາກ cache ຖ້າມີ); chips ທີ່ມີ `href` ຍັງໄປ route ໄດ້
+- `/` ສະແດງ banner (`role="status"`) + **ກະເບື້ອງ 7 = ທຸກຟີເຈີ ຍົກເວັ້ນແຊັດ** + ສະຫຼຸບຊັ້ນວາງ/ແຈ້ງເຕືອນ (ຈາກ cache ຖ້າມີ); chips ທີ່ມີ `href` ຍັງໄປ route ໄດ້
 - ມືຖືອອບລາຍຈາກເຊີບເວີ (`useOnline` / fetch ລົ້ມ): ສົ່ງ disabled + ເຫດຜົນ (`aria-describedby`), ປະຫວັດອ່ານໄດ້
 - `GET /api/chat/status` → `{ provider, mode, available, aiAvailable, reason }` (ບໍ່ສົ່ງ key)
 
@@ -436,53 +440,53 @@ BACKUP_KEEP=30
 | C18, C15, C16 (ເຕັມ), C20 | ຫຼັງ present (C18 ເຮັດກ່ອນໄດ້ຖ້າເຫຼືອເວລາ) |
 | C17 anthropic | ❌ ຫຼັງໄດ້ທຶນ |
 
-**C1 — ໂຄງ `ChatModel` + tool registry + `fake` + env** ✅
+**C1 — ໂຄງ `ChatModel` + tool registry + `fake` + env** ✅ — **[x] ເຮັດແລ້ວ 13 ທ.ວ.** (provider rules ເປັນຕົວຮັບຊົ່ວຄາວ ລໍ C3; gemini/anthropic ຕົກໄປ rules + log ລາວ; tool registry ວ່າງ ລໍ C2)
 `lib/chat/model.ts` (interface + ເລືອກຈາກ `CHAT_PROVIDER`), `tools.ts` (registry ເປົ່າ + type), `events.ts` (3.3 ລວມ `meta`/`chips`/`notice`), `fake.ts` (script ≥ 6 ສະຖານະການ + `FAKE_FAIL=1`), `.env.example`, `TEXT.chat` (agentName "Sokhen AI", greeting, greetingSub, ປ້າຍໂໝດ)
 - ເສັດເມື່ອ: unit test: ທຸກ provider ສົ່ງ `meta` ເປັນ event ທຳອິດ ແລະ ຈົບດ້ວຍ `done`; `CHAT_PROVIDER=abc` → error ຕອນເລີ່ມ (dev ບໍ່ throw ຕາມ PLAN 5.4); ບໍ່ຕັ້ງ `CHAT_PROVIDER` → `rules`; `gemini` ບໍ່ມີ key → ໃຊ້ rules + log ລາວ 1 ຄັ້ງ; `.env.example` ມີທຸກຊື່ຫົວຂໍ້ 7, `GEMINI_API_KEY` ວ່າງ, `CHAT_PROVIDER=rules`; `grep -rn "Sokhen AI" web/ --include=*.ts --include=*.tsx` ພົບໄຟລ໌ດຽວ (`lib/text.ts`); ບໍ່ພົບ `NEXT_PUBLIC_GEMINI|NEXT_PUBLIC_ANTHROPIC|NEXT_PUBLIC_CHAT`
 
-**C2 — Tools 1–6** ✅
+**C2 — Tools 1–6** ✅ — **[x] ເຮັດແລ້ວ 14 ທ.ວ.** (`lib/chat/toolkit.ts` + `boxTools.ts` + registry `tools.ts` + `runTool`; ToolDef ໃຊ້ `toCards()` ຄືນບັດຫຼາຍໃບ; `tests/chat/tools.test.ts`)
 - ເສັດເມື່ອ: unit test ກັບ mock SlotSource + adapter json ຊົ່ວຄາວ: `find_box("box-01")` → `BOX-01` + ຊ່ອງ + `slotSource:"mock"`; `find_box("ກະດຸມ")` ພົບຈາກຊື່ລາວ; `find_box("BOX 01")` ບໍ່ crash; `get_slot(7)` → validation error; `list_problems` ກົງ `PROBLEM_STATUSES`; `draft_register_box`: ຜິດຮູບແບບ → `invalid`, ມີແລ້ວ → `exists`, ໃໝ່ → `new` ແລະ **boxes.json ບໍ່ປ່ຽນ** (hash); ຊື່ທີ່ມີ `\u0000` ອອກມາຖືກລຶບ control char; grep `lib/chat` ບໍ່ພົບ `fs`
 
-**C3 — Provider `rules` (ສ່ວນກ່ອງ/ຊັ້ນວາງ)** ✅
+**C3 — Provider `rules` (ສ່ວນກ່ອງ/ຊັ້ນວາງ)** ✅ — **[x] ເຮັດແລ້ວ 14 ທ.ວ.** (`lib/chat/rules/{normalize,lexicon,extract,router,respond,index}.ts`; ລຳດັບ intent ຄົບ 13 ແຖວ — intent ສະຕັອກ (stock_*/reorder/alerts) ຈັບໄດ້ແຕ່ຕອບ "ຍັງບໍ່ພ້ອມ" + chip ໄປ `/stock` ຈົນ C13; test ຕາຕະລາງ 53 ແຖວ `tests/chat/rules.table.test.ts`)
 `lib/chat/rules/*` ຕາມ 4.2 ສຳລັບ intent `lights, register, problems, slot, find_box, rack, help, unknown` (intent ສະຕັອກເພີ່ມໃນ C13); ຄຳຕອບທຸກປະໂຫຍກໃນ `TEXT.chatRules`
 - ເສັດເມື່ອ: test ຕາຕະລາງ ≥ 25 ແຖວ (ຄຳຖາມ → intent + ຂໍ້ມູນ) ຜ່ານ ລວມ: "BOX-01 ຢູ່ໃສ", "box-01" ຢ່າງດຽວ, "ກະດຸມດຳຢູ່ຊ່ອງໃດ" (ຊື່ລາວ substring), "ຊ່ອງ ໓" (ເລກລາວ → 3), "ມີບັນຫາບໍ່", "ເປີດໄຟໃຫ້ແດ່" → `lights` ແລະ ຄຳຕອບບໍ່ມີຄຳວ່າເປີດແລ້ວ, "ສະບາຍດີ", ຂໍ້ຄວາມມົ່ວ → `unknown` + chips (ບໍ່ເດົາ), ຊື່ກ່ອງ 2 ອັນກົງ → ຖາມກັບດ້ວຍ chips; ທຸກຄຳຕອບມີ `meta.mode:"rules"` + chips ≥ 2; ບໍ່ມີ network call (test ປິດ `fetch`); grep ບໍ່ພົບຂໍ້ຄວາມລາວຂອງຄຳຕອບນອກ `lib/text.ts`
 
-**C4 — `POST /api/chat` + `GET /api/chat/status` + limits + fallback** ✅
+**C4 — `POST /api/chat` + `GET /api/chat/status` + limits + fallback** ✅ — **[x] ເຮັດແລ້ວ 14 ທ.ວ.** (`lib/chat/{schema,limits,fallback,service,runtime}.ts`, `lib/storage/{chatUsage,chatUnknownLog}.ts`; ເພີ່ມ ChatErrorCode `server_error`; test `tests/chat/{route,service}.test.ts`)
 - ເສັດເມື່ອ: curl (rules): 200 `application/x-ndjson` ທຸກແຖວ parse ໄດ້ `meta` → … → `done`; ບໍ່ແມ່ນ JSON → 415/400; ວ່າງ / role `system`|`tool` / ອັນສຸດທ້າຍບໍ່ແມ່ນ user / > 1000 ຕົວ → 400 ລາວ; 13 ຂໍ້ຄວາມ → ໃຊ້ 12; **fallback (fake + `FAKE_FAIL=1`):** ໄດ້ `notice ai_fallback` + ຄຳຕອບ rules + `meta.mode:"rules"` (ບໍ່ແມ່ນ error); ລົ້ມ 3 ຄັ້ງຕິດ → 5 ນາທີຕໍ່ມາບໍ່ລອງ AI (ກວດດ້ວຍເວລາປອມ); ໂໝດ AI: request ທີ 6 ໃນ 1 ນາທີ → ຕອບດ້ວຍ rules + notice (ບໍ່ແມ່ນ 429 ເປົ່າ); `CHAT_DAILY_LIMIT=2` → ຄັ້ງທີ 3 ໃຊ້ rules; spam rules > 60/ນາທີ/IP → 429; `off` → 503 + status `{available:false}`; status ສົ່ງ `provider/mode/aiAvailable/reason` ບໍ່ມີ key; ປິດ curl ກາງທາງ → ຢຸດ; intent `unknown` → ບັນທຶກຂໍ້ຄວາມ (ບໍ່ມີ IP/ເວລາລະອຽດ ພຽງວັນທີ) ລົງ `data/chat-unknown.log` ສຳລັບຂະຫຍາຍ lexicon (ຈຳກັດ 1 MB)
 
-**C5 — Component Chat + ປ້າຍໂໝດ ໃນ `/dev-ui`** ✅
+**C5 — Component Chat + ປ້າຍໂໝດ ໃນ `/dev-ui`** ✅ — **[x] ເຮັດແລ້ວ 14 ທ.ວ.** (`components/chat/*` + `cards/*`; ຄັງຢູ່ `/dev-ui` ຫົວຂໍ້ "Chat (C5)"; ໜ້າທົດລອງຊົ່ວຄາວ `/chat` (ຢູ່ນອກກຸ່ມ (app)) — C6 ແທນດ້ວຍ `/`; ບັດສະຕັອກ/ຮ່າງ ເປັນແບບອ່ານຢ່າງດຽວ ຈົນ C12/C13)
 MessageBubble, ModeBadge, Composer, QuickChips, ToolProgress, ChatStatusBanner, AgentAvatar (+ `Mascot` `xs`), SlotResultCard, BoxResultCard, RackMiniCard, RegisterDraftCard
 - ເສັດເມື່ອ: `/dev-ui` ສະແດງທຸກ variant 2 ທີມ: ຟອງໂໝດ rules ("ຕອບດ້ວຍກົດ"), ໂໝດ ai ("ຕອບດ້ວຍ AI (Gemini) · ອາດຜິດພາດ"), fallback (ປ້າຍ rules + notice); ປ້າຍມີ icon + ຂໍ້ຄວາມ contrast ≥ 4.5:1; ບັດ mock ມີ "ຈຳລອງ"; ທຸກປຸ່ມ/chip ≥ 44 px ມີຊື່; chips wrap ທີ່ 360 px ແລະ ຟອນ 200%; ຂໍ້ຄວາມທີ່ມີ `<script>`/`<img onerror>` ສະແດງເປັນຕົວອັກສອນ; `Mascot` sm/md/lg ເດີມບໍ່ປ່ຽນ; ບໍ່ມີ hex ໃນ `components/chat`
 
-**C6 — Shell ໃໝ່** ✅
+**C6 — Shell ໃໝ່** ✅ — **[x] ເຮັດແລ້ວ 14 ທ.ວ.** (`/` = `ChatView` + `useChat` + `lib/chat/history.ts` (ໜ່ວຍຄວາມຈຳ+sessionStorage ≤ 50); ເມນູ ☰ `MenuButton`/`FeatureMenuSheet`/`FeatureTiles`; `TopBar`/`ShellFrame` ໃໝ່ (ກະດິ່ງ + ເມນູ, "← ຖາມ AI"); ຊັ້ນວາງ → `/shelf`; ລຶບ `BottomNav` + `ChatTrial`, `/chat` redirect → `/`; ThemeToggle ຍ້າຍເຂົ້າ sheet; ໂໝດ off ສະແດງກະເບື້ອງຟີເຈີ 7 ອັນ; `/register` ຮັບ `?name=` ເຕີມຊື່ໃນຟອມ)
 `useChat`, ChatView, MenuButton, FeatureMenuSheet, FeatureTiles, TopBar ໃໝ່ (avatar + ຊື່ + chip ໂໝດ ໃນ `/`; "← ຖາມ AI" ໜ້າອື່ນ), `/register` ຮັບ `?name=`
 - ເສັດເມື່ອ (rules): `/` → mascot + "ສະບາຍດີ! ໃຫ້ຊ່ວຍຫາຫຍັງບໍ່?" + ສະຫຼຸບຊັ້ນວາງ + chips + chip ໂໝດ "ໂໝດກົດ"; chip "ກ່ອງ BOX-01 ຢູ່ໃສ?" → ບັດກ່ອງ + ຂໍ້ຄວາມ + ປ້າຍ "ຕອບດ້ວຍກົດ"; ປິດ Wi-Fi ຂອງແລັບທັອບ (ມືຖືຍັງຕໍ່ hotspot/LAN) → rules ຍັງຕອບໄດ້; reload → ປະຫວັດຢູ່, "ເລີ່ມແຊັດໃໝ່" ລ້າງ; ☰ ທຸກໜ້າ, ກະເບື້ອງໄປ route ຖືກ (ໜ້າທີ່ຍັງບໍ່ມີ ເຊື່ອງຈົນ C9/C12), `aria-current` ຖືກ, Esc ປິດ + focus ກັບ; **ບໍ່ມີ `<nav>` ລຸ່ມຈໍໃນໜ້າໃດ**; `/shelf`, `/scan`, `/register`, `/boxes`, `/boxes/[code]` ເຮັດວຽກຄືເກົ່າ (test ເດີມທີ່ອ້າງ `/` ປັບເປັນ `/shelf` ແລະ ຜ່ານ); ເກນ T4 ທີ່ຍັງໃຊ້ຜ່ານ; ເນື້ອໃນບໍ່ຖືກ composer ບັງ; bundle `/` ບໍ່ມີ zxing ຈົນກົດສະແກນ; ສະແກນລະຫັດ → ບັດກ່ອງ; "ເປີດຟອມລົງທະບຽນ" ເຕີມ code + name
 
-**C7 — ໂໝດສຳຮອງ** ✅
-- ເສັດເມື່ອ: `off` → banner + ກະເບື້ອງ 8 + ສະຫຼຸບ (ບໍ່ມີ error ອັງກິດ/ຈໍຂາວ); ປິດ server ລະຫວ່າງໃຊ້ → ຂໍ້ຄວາມທີ່ພິມບໍ່ຫາຍ + "ລອງໃໝ່" + ກະເບື້ອງ; DevTools offline → ສົ່ງ disabled + ເຫດຜົນ, ປະຫວັດອ່ານໄດ້; ກັບມາ → ສົ່ງໄດ້; chip TopBar ປ່ຽນຕາມ status (ໂໝດກົດ / AI: Gemini / AI ບໍ່ພ້ອມ)
+**C7 — ໂໝດສຳຮອງ** ✅ — **[x] ເຮັດແລ້ວ 14 ທ.ວ.** (ສ່ວນທີ່ເຫຼືອຈາກ C6: ຕໍ່ເຊີບເວີບໍ່ໄດ້ → banner + ສະແດງ "ຂໍ້ຄວາມທີ່ຍັງສົ່ງບໍ່ໄດ້" + ກະເບື້ອງຟີເຈີ + ປຸ່ມລອງໃໝ່; `off`/ອອບລາຍ/ຊິບໂໝດ ເຮັດໃນ C6 ແລ້ວ; ຫຼຸດຂໍ້ຄວາມ "ປິດແຊັດ" ຊ້ຳ 3 ຈຸດ → banner + ເຫດຜົນຕິດຊ່ອງພິມ)
+- ເສັດເມື່ອ: `off` → banner + **ກະເບື້ອງ 7 = ທຸກຟີເຈີ ຍົກເວັ້ນແຊັດ** + ຊິບສະຖານະ + ສະຫຼຸບ (ບໍ່ມີ error ອັງກິດ/ຈໍຂາວ); ປິດ server ລະຫວ່າງໃຊ້ → ຂໍ້ຄວາມທີ່ພິມບໍ່ຫາຍ + "ລອງໃໝ່" + ກະເບື້ອງ; DevTools offline → ສົ່ງ disabled + ເຫດຜົນ, ປະຫວັດອ່ານໄດ້; ກັບມາ → ສົ່ງໄດ້; chip TopBar ປ່ຽນຕາມ status (ໂໝດກົດ / AI: Gemini / AI ບໍ່ພ້ອມ)
 
-**C8 — `StockRepository` + API ສະຕັອກ** ✅
+**C8 — `StockRepository` + API ສະຕັອກ** ✅ — **[x] ເຮັດແລ້ວ 13 ທ.ວ.** (+ `OrderRepository` ແລະ contract test ຂອງທັງສອງ; API ໃບສັ່ງຊື້ = C12)
 - ເສັດເມື່ອ: contract test ຜ່ານ; adjust 50 → out 20 → in 10 = 40; out ເກີນ → 409 + ຄົງເຫຼືອ; ລະຫັດບໍ່ລົງທະບຽນ → 404; ຕົວພິມນ້ອຍ → ເຂົ້າກ່ອງເດີມ; qty 0/ລົບ/ບໍ່ແມ່ນເລກ/note > 200 → 400 `field`; `STOCK_REQUIRE_RECORDER=true` + ບໍ່ມີ `recordedBy` → 400 `field:"recordedBy"`; `Idempotency-Key` ຊ້ຳ → ບໍ່ສ້າງຊ້ຳ; ບໍ່ມີ header → 400; settings ບໍ່ເຄີຍຕັ້ງ → ຄ່າຈາກ env; leadTimeDays 0 ຫຼື > 365 → 400; POST ພ້ອມກັນ 10 ຄັ້ງ → JSON ຖືກ + ຄົງເຫຼືອຖືກ; demo ອ່ານ/ຂຽນສະເພາະ `data/demo/` (mtime `data/stock.json` ບໍ່ປ່ຽນ); mode ບໍ່ຮູ້ຈັກ → error ຕອນເລີ່ມ; grep `app/` ບໍ່ພົບ `fs`
 
-**C9 — ໜ້າ `/stock`, `/stock/new`, `/stock/[code]`** ✅ (ຫຼັງ C8)
+**C9 — ໜ້າ `/stock`, `/stock/new`, `/stock/[code]`** ✅ (ຫຼັງ C8) — **[x] ເຮັດແລ້ວ 14 ທ.ວ.** (ລິ້ງຊົ່ວຄາວຢູ່ໜ້າ `/boxes` ຈົນ C6; ໜ່ວຍເປັນຄ່າອ່ານຢ່າງດຽວຕາມຄ່າຕັ້ງຂອງລາຍການ; ຟອມແກ້ຄ່າຕັ້ງ/ກາຟ = ຫຼັງ present)
 - ເສັດເມື່ອ: ບັນທຶກ ຮັບ/ເບີກ/ປັບຍອດ ໄດ້ທັງ ພິມ/ສະແກນ/ເລືອກ; `?code=&kind=` ເຕີມໃຫ້; error ລຸ່ມຊ່ອງ + `aria-invalid` + `aria-describedby`; ກົດຊ້ຳບໍ່ໄດ້ (`aria-busy`); 409 → "ຄົງເຫຼືອບໍ່ພໍ (ມີ X)" ຂໍ້ມູນບໍ່ຫາຍ; ສຳເລັດ → "ຄົງເຫຼືອ X" + "ບັນທຶກອີກ"; ຊື່ຜູ້ບັນທຶກຈື່ໄດ້ ແລະ ບັງຄັບເມື່ອ `STOCK_REQUIRE_RECORDER=true` (ວ່າງ → error ລຸ່ມຊ່ອງ); ອອບລາຍ → disabled + ເຫດຜົນ; `/stock/[code]` ສະແດງປະຫວັດ + ຄົງເຫຼືອ + ທຳນາຍ (ຫຼັງ C10) (ຟອມແກ້ຄ່າຕັ້ງ ແລະ ກາຟ = ຫຼັງ present); ກະເບື້ອງ "ຮັບ/ເບີກ" ໃນເມນູ (ຫຼື ລິ້ງຊົ່ວຄາວຈາກໜ້າ `/` ເດີມ ຖ້າ C6 ຍັງບໍ່ແລ້ວ); ປຸ່ມ ≥ 48 px; 2 ທີມ 360 px
 
-**C10 — `lib/forecast.ts` + ConfidenceBadge** ✅
+**C10 — `lib/forecast.ts` + ConfidenceBadge** ✅ — **[x] ເຮັດແລ້ວ 14 ທ.ວ.** (+ `GET /api/stock/forecast`; test ກະຈາຍສະຖານະເດໂມໃຊ້ forecast ຈິງແລ້ວ — ບໍ່ແມ່ນສູດສຳເນົາ)
 - ເສັດເມື່ອ: unit test (ມື້ນີ້ຄົງທີ່): 28 ມື້ ເບີກ 3/ມື້, qty 20, lead 4, safety 2 → avgDaily 3, ROP 18, `ok`, daysLeft ≈ 6.67, `high`; qty 15 → `low`; qty 0 → `out` (ເຖິງ `none`); 5 ມື້ → `none` + rop/runOutDate null; 10 → `low`; 20 → `medium`; ບໍ່ມີເບີກ → avgDaily 0, daysLeft null; suggestQty ປັດ packSize ≥ 0; ມີໃບສັ່ງ ordered → `ordered`; ConfidenceBadge "ຂໍ້ມູນ X ມື້ · ຄວາມໝັ້ນໃຈ <ລະດັບ>" ເປັນຂໍ້ຄວາມ; ໜ້າ `/stock/[code]` ສະແດງຜົນ
 
-**C11 — ຂໍ້ມູນເດໂມ + ປ້າຍ + `demo:reset`** ✅ ຈ 14 ທ.ວ. (ຫຼັງ C8; DemoModeBanner ເທິງໜ້າທີ່ຍັງບໍ່ມີ ເພີ່ມຕາມ C9/C12)
+**C11 — ຂໍ້ມູນເດໂມ + ປ້າຍ + `demo:reset`** ✅ ຈ 14 ທ.ວ. (ຫຼັງ C8; DemoModeBanner ເທິງໜ້າທີ່ຍັງບໍ່ມີ ເພີ່ມຕາມ C9/C12) — **[x] ເຮັດແລ້ວ 13 ທ.ວ.** (ປ້າຍ DemoModeBanner/ບັດ "ຈຳລອງ" ລໍ C9/C12; ເກນ "ຫຼັງ C10" ກວດດ້ວຍສູດສຳເນົາໃນ test ກ່ອນ)
 - ເສັດເມື່ອ: `npm run demo:reset` 2 ຄັ້ງໃນມື້ດຽວ → ໄຟລ໌ຄືກັນທຸກ byte (seed ຄົງທີ່ + ວັນທີສຳພັດ); ສ້າງ `data/demo/boxes.json` (BOX-01…06 + 4–6 ກ່ອງ) + `stock.json` (30 ມື້) + `orders.json` (1 ໃບ `ordered`); ຫຼັງ C10: ສະຖານະ ok ຫຼາຍສຸດ, low 2, out 1, ordered 1, confidence none 1; ຊື່ສິນຄ້າເປັນລາວ; ຂຽນສະເພາະ `data/demo/` (path ອື່ນ → error; `data/boxes.json` ແລະ `data/stock.json` mtime ບໍ່ປ່ຽນ); README ມີຊຸດ env ເດໂມ (`STOCK_DATA_MODE=demo`, `BOX_JSON_FILE=./data/demo/boxes.json`); demo → DemoModeBanner ທຸກໜ້າສະຕັອກ/ແຈ້ງເຕືອນ/ໃບສັ່ງ + "ຈຳລອງ" ທຸກບັດ; real → ບໍ່ເຫັນຂໍ້ມູນ demo
 
-**C12 — ແຈ້ງເຕືອນໃນແອັບ + ໃບສັ່ງຊື້** ✅ (ຫຼັງ C10)
+**C12 — ແຈ້ງເຕືອນໃນແອັບ + ໃບສັ່ງຊື້** ✅ (ຫຼັງ C10) — **[x] ເຮັດແລ້ວ 14 ທ.ວ.** (`lib/alerts.ts` + `GET /api/alerts`; `/api/orders`, `/api/orders/[id]`, `/api/orders/[id]/receive`; ກະດິ່ງ `AlertBell` + `AlertsFeed` (poll ຕົວດຽວ); ໜ້າ `/alerts`, `/orders`, `/orders/[id]/receive`; `OrderDraftEditor` ໃຊ້ຊ້ຳໃນ C13 ໄດ້; test `tests/alerts.test.ts`, `tests/api.orders.test.ts`)
 - ເສັດເມື່ອ: unit test alerts: out ກ່ອນ low; `ordered` ບໍ່ເຕືອນ low; ເກີນ lead time → `ordered_overdue`; ກະດິ່ງ + `aria-label` ປະໂຫຍກ, ປ່ຽນ → ປະກາດ 1 ຄັ້ງ; "ສ້າງຮ່າງສັ່ງຊື້" → ຈຳນວນ = suggestQty ແກ້ໄດ້ → "ຢືນຢັນສັ່ງ" → 201 → "ສັ່ງແລ້ວ ລໍຮັບ"; key ຊ້ຳ → ບໍ່ສ້າງຊ້ຳ; ລະຫັດບໍ່ມີ / qty 0 / > 9999 → 400; "ຮັບຂອງແລ້ວ" → ຟອມເຕີມໃຫ້ → `received` + ຄົງເຫຼືອເພີ່ມ + ເຕືອນຫາຍ (ຖ້າ > ROP); ຍົກເລີກມີ confirm; ຂໍ້ຄວາມ "ໃບສັ່ງຊື້ພາຍໃນ — ຍັງບໍ່ໄດ້ສົ່ງຫາຜູ້ສະໜອງ"; ໜ້າທັກທາຍສະແດງບັດແຈ້ງເຕືອນ; contract test OrderRepository ຜ່ານ
 
-**C13 — Tools 7–10 + intent ສະຕັອກຂອງ rules + ບັດ** ✅ ສຸກ 18 ທ.ວ. (ຫຼັງ C2, C3, C8–C12) — 2 ສ່ວນ: **C13a** tool 7–8 + intent `stock_in`/`stock_out`/`stock_query`; **C13b** tool 9–10 + intent `alerts`/`reorder` (ຕັດໄດ້ອັນດັບ 4)
+**C13 — Tools 7–10 + intent ສະຕັອກຂອງ rules + ບັດ** ✅ — **[x] ເຮັດແລ້ວ 14 ທ.ວ.** (`lib/chat/stockTools.ts` + `StockPort`; rules: `replyMove/replyStockQuery/replyAlerts/replyReorder` + ຕິດຕາມ "20" ຫຼັງຖາມຈຳນວນ; ບັດຮ່າງ `DraftCards.tsx` ກົດຢືນຢັນ → REST ເດີມ; test `tests/chat/stock.test.ts`) ສຸກ 18 ທ.ວ. (ຫຼັງ C2, C3, C8–C12) — 2 ສ່ວນ: **C13a** tool 7–8 + intent `stock_in`/`stock_out`/`stock_query`; **C13b** tool 9–10 + intent `alerts`/`reorder` (ຕັດໄດ້ອັນດັບ 4)
 - ເສັດເມື່ອ: test ຕາຕະລາງ rules ລວມ ≥ 40 ແຖວ ເພີ່ມ: "ຂອງໃກ້ໝົດມີຫຍັງ" → `alerts` → AlertsCard; "BOX-01 ຍັງເຫຼືອເທົ່າໃດ" → ForecastCard (ຄົງເຫຼືອ + ວັນໝົດ + ຄວາມໝັ້ນໃຈ + ມື້ຂໍ້ມູນ); confidence none → "ຍັງທຳນາຍບໍ່ໄດ້" ບໍ່ມີວັນທີ; "ເບີກ BOX-01 20" / "ເບີກກະດຸມດຳ ໒໐ ອັນ" → MovementDraftCard qty 20 ແລະ **stock.json ບໍ່ປ່ຽນຈົນກົດ**, ກົດ → 201 `via:"chat"`; "ເບີກກະດຸມ" (ບໍ່ມີເລກ) → ຖາມຈຳນວນ, ຂໍ້ຄວາມຕໍ່ໄປ "20" → ຮ່າງຖືກ; ເບີກເກີນ → ບັດມີຄຳເຕືອນ; "ສັ່ງຊື້ BOX-01" → OrderDraftCard (suggestQty), orders.json ບໍ່ປ່ຽນຈົນກົດ; "ບໍ່ຕ້ອງສັ່ງ" → ບໍ່ສ້າງຮ່າງ; ໂໝດ demo → ຄຳຕອບມີ "(ຂໍ້ມູນຈຳລອງ)"; ບໍ່ມີທາງທີ່ `/api/chat` ຂຽນ stock/orders (grep + test)
 
 **C18 — ສຳຮອງ ແລະ ສົ່ງອອກຂໍ້ມູນ** nice-to-have (ຫຼັງ present ຫຼື ເມື່ອເຫຼືອເວລາ; ຈຳເປັນກ່ອນທົດລອງຈິງ) — ຕາມ 5.7
 - ເສັດເມື່ອ: server ເລີ່ມ → ມີໂຟນເດີ `data/backups/<ເວລາ>/` ທີ່ມີໄຟລ໌ real ຄົບ; ການຂຽນຄັ້ງທຳອິດຂອງມື້ໃໝ່ (ເວລາປອມໃນ test) → ສ້າງຊຸດໃໝ່ 1 ຊຸດ, ຂຽນຄັ້ງທີ 2 ມື້ດຽວກັນ → ບໍ່ສ້າງ; ເກີນ `BACKUP_KEEP` → ລຶບຊຸດເກົ່າສຸດ; ໂໝດ demo ບໍ່ສຳຮອງ ແລະ ບໍ່ແຕະ `data/backups/`; `npm run backup` ພິມ path; `GET /api/export/stock.csv` → `text/csv` ມີ BOM, ຫົວຖັນລາວ, ຊື່ລາວຖືກເມື່ອເປີດໃນ Excel (ຜູ້ໃຊ້ກວດ), ເຄື່ອງໝາຍ `,` `"` ແລະ ຂຶ້ນແຖວໃໝ່ ໃນໝາຍເຫດ ຖືກ escape, ຄ່າທີ່ຂຶ້ນຕົ້ນດ້ວຍ `= + - @` ຖືກໃສ່ `'` ນຳໜ້າ (ກັນ CSV injection); `all.json` ບໍ່ມີ env/key; README ລາວມີຂັ້ນຕອນ ສຳຮອງ/ກູ້ຄືນ/ສຳເນົາໄປ USB; `data/backups/` ຢູ່ໃນ `.gitignore`
 
-**C14 — Provider `gemini` (free tier)** ✅ ສຸກ 18 ທ.ວ. (ຕັດໄດ້ອັນດັບ 1) — **ແລ່ນແທ້ລໍ CQ12 + key**
+**C14 — Provider `gemini` (free tier)** ✅ — **[x] ເຮັດແລ້ວ 14 ທ.ວ. (ສ່ວນໂຄດ + test ດ້ວຍ client ປອມ; ທົດລອງແທ້ລໍ key + ຜູ້ໃຊ້ຕອບ CQ12)** (`lib/chat/gemini.ts`, SDK `@google/genai` 3.9.0, model `gemini-3.5-flash-lite`; ຂໍ້ມູນທີ່ກວດ + ວັນທີ ຢູ່ README "Gemini free tier"; test `tests/chat/gemini.test.ts`) ສຸກ 18 ທ.ວ. (ຕັດໄດ້ອັນດັບ 1) — **ແລ່ນແທ້ລໍ CQ12 + key**
 ກ່ອນຂຽນ: ກວດເອກະສານທາງການ (3.2) ແລ້ວບັນທຶກຜົນ + ວັນທີ ໃນ `web/README.md` ຫົວຂໍ້ "Gemini free tier"
 - ເສັດເມື່ອ: unit test ດ້ວຍ client ປອມ (ບໍ່ອອກເນັດ): function call → tool registry ດຽວກັນ → ບັດ + `meta.mode:"ai"`; > 5 ຮອບ tool → ຢຸດ; error/429/ໂຄຕ້າ/timeout 15 ວິ → fallback rules + notice; system instruction 2 request ຕິດກັນຄືກັນ; README ມີ: ຊື່ SDK, ຊື່ model, ໂຄຕ້າ, ເງື່ອນໄຂຂໍ້ມູນ ທີ່ກວດ (+ ລິ້ງ + ວັນທີ); `GEMINI_MODEL` ໃນ `.env.example` ກົງກັບ README; `CHAT_DAILY_LIMIT` ເລີ່ມຕົ້ນຕ່ຳກວ່າໂຄຕ້າທີ່ບັນທຶກ; `gemini` + `STOCK_DATA_MODE=real` → log ເຕືອນ; ຫຼັງ build `grep -rE "GEMINI|ANTHROPIC" web/.next/static` ບໍ່ພົບ — **ທົດລອງແທ້ (ຜູ້ໃຊ້ໃສ່ key ເອງ + ຕອບ CQ12):** 5 ຄຳຖາມລາວ ໄດ້ຄຳຕອບລາວ + ບັດຖືກ + ປ້າຍ "AI (Gemini)"; ຖອດ key ອອກ → ກັບໄປ rules ບໍ່ພັງ — **ທົດລອງແທ້ດ້ວຍ `STOCK_DATA_MODE=demo` ເທົ່ານັ້ນ**
 
@@ -495,7 +499,7 @@ MessageBubble, ModeBadge, Composer, QuickChips, ToolProgress, ChatStatusBanner, 
 
 **C17 — Provider `anthropic`** ❌ ທາງເລືອກ ຫຼັງໄດ້ທຶນ — ຕາມ 3.6; ເສັດເມື່ອ: ເກນດຽວກັບ C14 (client ປອມ + fallback rules) + ຜູ້ໃຊ້ອະນຸມັດຄ່າໃຊ້ຈ່າຍກ່ອນທົດລອງແທ້
 
-**C19 — ສະຄຣິບເດໂມ + ຊ້ອມ** ✅ ວຽກສຸດທ້າຍກ່ອນ present (ສ 19 ທ.ວ.)
+**C19 — ສະຄຣິບເດໂມ + ຊ້ອມ** ✅ — **[x] ສະຄຣິບຂຽນແລ້ວ 14 ທ.ວ.** (`docs/frontend/DEMO_SCRIPT.md` + test `tests/chat/demoScript.test.ts` ກວດວ່າທຸກປະໂຫຍກເຮັດວຽກກັບຂໍ້ມູນເດໂມຈິງ; ຊ້ອມ 2 ຮອບເທິງ iPhone/ວິດີໂອສຳຮອງ = ຜູ້ໃຊ້ເຮັດ) ວຽກສຸດທ້າຍກ່ອນ present (ສ 19 ທ.ວ.)
 `docs/frontend/DEMO_SCRIPT.md` (ລາວ, 1 ໜ້າ, 5–7 ນາທີ) — ແຕ່ລະຂັ້ນ: ກົດ/ພິມຫຍັງ → ຈໍທີ່ຄາດວ່າຈະເຫັນ → ປະໂຫຍກທີ່ຜູ້ນຳສະເໜີເວົ້າ (1 ແຖວ). ລຳດັບແນະນຳ (ທີມປັບໄດ້):
 1. ເປີດ `/` → Sokhen AI ທັກທາຍ + ສະຫຼຸບຊັ້ນວາງ + ບັດແຈ້ງເຕືອນ — ເວົ້າເລື່ອງບັນຫາ "ຫາກ່ອງບໍ່ເຫັນ / ຂອງໝົດບໍ່ຮູ້ຕົວ"
 2. chip "ກ່ອງ BOX-01 ຢູ່ໃສ?" → ບັດກ່ອງ "ຢູ່ຊ່ອງ 1" + ປ້າຍໂໝດ — ເປີດ ☰ → ຊັ້ນວາງ `/shelf` (ຊີ້ປ້າຍ "ຈຳລອງ" ຢ່າງຊື່ສັດ + ເລົ່າຮາດແວ/ໄຟ LED ຊ່ອງ 1 ຖ້າມີບອດຢູ່ໜ້າງານ)

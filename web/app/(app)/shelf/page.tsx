@@ -4,7 +4,7 @@ import { RackView } from "@/components/RackView";
 
 export const metadata: Metadata = { title: TEXT.nav.shelf };
 
-// ໜ້າຊັ້ນວາງ (/) — ພາບລວມສົດຂອງ 6 ຊ່ອງ
+// ໜ້າຊັ້ນວາງ (/shelf) — ພາບລວມສົດຂອງ 6 ຊ່ອງ (ຍ້າຍມາຈາກ `/` ເມື່ອ `/` ກາຍເປັນ Chat — C6)
 export default function HomePage() {
   return <RackView />;
 }

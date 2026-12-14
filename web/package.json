@@ -9,9 +9,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "seed:demo-stock": "node scripts/seed-demo-stock.mjs",
+    "demo:reset": "node scripts/seed-demo-stock.mjs --reset"
   },
   "dependencies": {
+    "@google/genai": "3.9.0",
     "@zxing/browser": "0.2.1",
     "@zxing/library": "0.23.0",
     "lucide-react": "1.91.0",
