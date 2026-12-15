@@ -1,5 +1,13 @@
 # Smart Box Finder frontend — รายงานทดสอบ
 
+## Re-test: ShellFrame focus return — 2026-12-15
+
+ผล: PASS (จากการอ่านโค้ด + gate; ไม่ได้ทดสอบ runtime จริงในเบราว์เซอร์)
+- `web/components/ShellFrame.tsx:142-148` onClose: `setPanelOpen(false)` แล้ว `requestAnimationFrame(() => document.querySelector("[data-panel-toggle]")?.focus())`
+- `web/components/TopBar.tsx:58-66` ปุ่ม toggle มี `data-panel-toggle`, เป็น `<button>` จริง, แสดงที่ `lg:inline-flex` (ตรงกับ ContextPanel ที่ lg+) และไม่ถูก unmount เมื่อปิด panel จึง focus ได้
+- ไม่มี vitest เดิมที่ครอบคลุม ShellFrame/data-panel-toggle (ไม่ได้เพิ่ม test ใหม่ ตามข้อห้ามแก้โค้ดจริง) — เป็นช่องว่างความครอบคลุม ระดับน้อย
+- `npm run lint` ผ่าน (ไม่มี error), `npx tsc --noEmit` ผ่าน (ไม่มี error), `npx vitest run` 588/588 ผ่าน (33 ไฟล์)
+
 ## R2 ตรวจซ้ำ — 2026-12-15
 
 วิธีตรวจ: สำเนา scratchpad (junction node_modules, `turbopack.root` เฉพาะสำเนา, demo + rules) ก๊อปไฟล์ล่าสุดของ worker ทั้งหมด (รวมแก้ `.sb-seg` ใน `@layer components`, `BrandLogo decorative`, ลบ AgentAvatar, panel ปิดได้) แล้ว `next build` + `next start` พอร์ต 3612; Chrome headless CDP. ไม่แตะ 3443 (PID 13336 ยังรันอยู่), `.env.local`, `data/boxes.json`, mockup*.html; ไม่ยิง Gemini; ปิด server/Chrome ถอด junction ลบสำเนาแล้ว.
